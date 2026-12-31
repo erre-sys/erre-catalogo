@@ -1,7 +1,7 @@
 package ec.com.erre.catalog.infrastructure.security;
 
-import static ec.com.erre.catalog.infrastructure.security.Permissions.CATALOG_WRITE;
 import static ec.com.erre.catalog.infrastructure.security.Permissions.CATALOG_READ;
+import static ec.com.erre.catalog.infrastructure.security.Permissions.CATALOG_WRITE;
 import static java.util.stream.Collectors.toSet;
 import static org.assertj.core.api.Assertions.assertThat;
 
