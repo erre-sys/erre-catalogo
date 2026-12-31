@@ -88,7 +88,7 @@ final class DishRequests {
                             Boolean.TRUE.equals(published),
                             true,
                             false),
-                    price(price, vatRate));
+                    priceOf(price, vatRate));
         }
     }
 
@@ -151,7 +151,7 @@ final class DishRequests {
             @NotNull(message = "{field.required}") Integer vatRate) {
 
         Price toPrice() {
-            return price(price, vatRate);
+            return priceOf(price, vatRate);
         }
     }
 
@@ -167,7 +167,7 @@ final class DishRequests {
             @NotNull(message = "{field.required}") Boolean active) {
 
         ExtraInput toInput() {
-            return new ExtraInput(name.strip(), amount(price), recipeId, active);
+            return new ExtraInput(name.strip(), amountOf(price), recipeId, active);
         }
     }
 
@@ -206,7 +206,7 @@ final class DishRequests {
     }
 
     /** The pattern of the request already checked it is a number with up to two decimals. */
-    private static BigDecimal amount(String text) {
+    private static BigDecimal amountOf(String text) {
         var value = new BigDecimal(text);
         if (!Price.isValid(value)) {
             throw new InvalidFieldException("price", "price.invalid");
@@ -214,8 +214,8 @@ final class DishRequests {
         return value;
     }
 
-    private static Price price(String text, Integer vatRate) {
-        var amount = amount(text);
+    private static Price priceOf(String text, Integer vatRate) {
+        var amount = amountOf(text);
         if (vatRate != VatRate.ZERO.percent() && vatRate != VatRate.STANDARD.percent()) {
             throw new InvalidFieldException("vatRate", "vatRate.invalid");
         }
