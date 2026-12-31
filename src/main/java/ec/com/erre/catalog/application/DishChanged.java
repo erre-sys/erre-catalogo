@@ -10,6 +10,8 @@ import java.util.UUID;
  *
  * @param price VAT included, with two decimals
  * @param available whether it can be sold now
+ * @param portionsInStock whole portions in inventory for a BATCH recipe; null for TO_ORDER. A sale
+ *     of more than these is refused
  */
 public record DishChanged(
         UUID dishId,
@@ -25,7 +27,8 @@ public record DishChanged(
         boolean published,
         boolean active,
         boolean soldOut,
-        boolean available) {
+        boolean available,
+        Integer portionsInStock) {
 
     /** One portion of the recipe, in its base unit (g, ml or unit). */
     public record Portion(String quantity, String unit) {}
@@ -60,6 +63,7 @@ public record DishChanged(
                 details.published(),
                 details.active(),
                 details.soldOut(),
-                view.available());
+                view.available(),
+                view.portionsInStock());
     }
 }
