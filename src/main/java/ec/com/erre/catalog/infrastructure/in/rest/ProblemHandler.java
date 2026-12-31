@@ -1,6 +1,8 @@
 package ec.com.erre.catalog.infrastructure.in.rest;
 
-import ec.com.erre.catalog.domain.NoteNotFoundException;
+import ec.com.erre.catalog.application.InvalidFieldException;
+import ec.com.erre.catalog.domain.DishNotFoundException;
+import ec.com.erre.catalog.domain.ExtraNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.net.URI;
 import java.util.ArrayList;
@@ -48,9 +50,25 @@ class ProblemHandler extends ResponseEntityExceptionHandler {
         this.messages = messages;
     }
 
-    @ExceptionHandler(NoteNotFoundException.class)
-    ResponseEntity<Object> noteNotFound(NoteNotFoundException ex, WebRequest request) {
-        return problem(HttpStatus.NOT_FOUND, ErrorCode.NOTE_NOT_FOUND, request);
+    @ExceptionHandler(DishNotFoundException.class)
+    ResponseEntity<Object> dishNotFound(DishNotFoundException ex, WebRequest request) {
+        return problem(HttpStatus.NOT_FOUND, ErrorCode.DISH_NOT_FOUND, request);
+    }
+
+    @ExceptionHandler(ExtraNotFoundException.class)
+    ResponseEntity<Object> extraNotFound(ExtraNotFoundException ex, WebRequest request) {
+        return problem(HttpStatus.NOT_FOUND, ErrorCode.EXTRA_NOT_FOUND, request);
+    }
+
+    /** A field valid on its own but not with the rest, such as a recipe that is not active. */
+    @ExceptionHandler(InvalidFieldException.class)
+    ResponseEntity<Object> invalidField(InvalidFieldException ex, WebRequest request) {
+        var response = problem(HttpStatus.BAD_REQUEST, ErrorCode.VALIDATION_FAILED, request);
+        if (response.getBody() instanceof ProblemDetail problem) {
+            problem.setProperty(
+                    "errors", List.of(new FieldMessage(ex.field(), text(ex.messageKey()))));
+        }
+        return response;
     }
 
     /** The token is valid but lacks the permission of the operation ({@code @PreAuthorize}). */

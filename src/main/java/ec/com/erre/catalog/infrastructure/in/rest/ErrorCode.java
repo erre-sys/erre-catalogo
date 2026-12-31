@@ -7,7 +7,8 @@ package ec.com.erre.catalog.infrastructure.in.rest;
  */
 enum ErrorCode {
     VALIDATION_FAILED,
-    NOTE_NOT_FOUND,
+    DISH_NOT_FOUND,
+    EXTRA_NOT_FOUND,
     FORBIDDEN,
     UNSUPPORTED_MEDIA_TYPE
 }

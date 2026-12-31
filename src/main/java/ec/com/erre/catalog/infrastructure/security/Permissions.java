@@ -9,14 +9,17 @@ import java.util.Set;
  */
 public final class Permissions {
 
-    public static final String NOTES_READ = "notes:read";
-    public static final String NOTES_CREATE = "notes:create";
+    /** See the dishes, their cost and their prices: everyone who sells needs the menu. */
+    public static final String CATALOG_READ = "catalog:read";
+
+    /** Create and change dishes, their prices and their extras. */
+    public static final String CATALOG_WRITE = "catalog:write";
 
     private static final Map<String, Set<String>> BY_ROLE =
             Map.of(
-                    "ADMIN", Set.of(NOTES_READ, NOTES_CREATE),
-                    "CAJERO", Set.of(NOTES_READ),
-                    "VENDEDOR", Set.of(NOTES_READ));
+                    "ADMIN", Set.of(CATALOG_READ, CATALOG_WRITE),
+                    "CAJERO", Set.of(CATALOG_READ),
+                    "VENDEDOR", Set.of(CATALOG_READ));
 
     private Permissions() {}
 
