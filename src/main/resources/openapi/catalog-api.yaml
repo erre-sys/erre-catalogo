@@ -228,7 +228,7 @@ paths:
     put:
       tags: [dishes]
       operationId: updateDishExtra
-      summary: Replace an extra (to remove it, `active: false`)
+      summary: 'Replace an extra (to remove it, `active: false`)'
       description: "Requires `catalog:write`."
       requestBody:
         required: true

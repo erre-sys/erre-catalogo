@@ -61,8 +61,10 @@ jobs:
       - name: Errores como anotaciones
         if: failure()
         run: |
-          grep -E '^\[ERROR\]' build.log | grep -v -E '^\[ERROR\] *(->|$|To see|Re-run|For more|\[Help)' \
-            | head -40 | sed -E 's/^\[ERROR\] */::error::/' || true
+          {
+            grep -A4 -E '<<< (ERROR|FAILURE)!' build.log | grep -v -E '^--$'
+            grep -E '^\[ERROR\]' build.log | grep -v -E '^\[ERROR\] *(->|$|To see|Re-run|For more|\[Help|Tests run|Failures|Errors)'
+          } | head -60 | sed -E 's/^\[ERROR\] *//; s/^/::error::/' || true
       # El .jar que pasó todo lo anterior es el que va a la imagen (publicar-imagen): no se vuelve
       # a compilar dentro de Docker. Solo al llegar a develop o main, que es cuando se publica.
       - name: Guardar el .jar para la imagen
